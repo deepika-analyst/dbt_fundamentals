@@ -9,12 +9,12 @@ source as (
 renamed as (
 
     select
-        id,
+        id as payment_id,
         order_id,
         payment_method,
         status,
-        amount,
-        created,
+        amount / 100 as amount,
+        created as created_at,
         _batched_at
 
     from source
