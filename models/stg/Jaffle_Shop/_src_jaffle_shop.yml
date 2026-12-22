@@ -31,5 +31,6 @@ sources:
   - name: stripe
     database: raw 
     schema: stripe
+    description: status of the payments of all orders if attempted
     tables: 
       - name: payments
