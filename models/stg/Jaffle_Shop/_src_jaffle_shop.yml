@@ -1,0 +1,36 @@
+sources:
+  - name: jaffle_shop
+    database: raw
+    schema: jaffle_shop
+    description: A clone of the Postgres application database 
+    config: 
+      freshness:
+        warn_after:
+         count: 3
+         period: day
+        error_after:
+         count: 5
+         period: day
+        loaded_at_field: _etl_loaded_at
+    tables:
+      - name: customers
+        description: raw customers table
+        columns: 
+         - name: id
+           description: primary key
+           data_tests: 
+             - unique
+             - not_null
+             
+        config:
+         freshness: null 
+      - name: orders
+        description: raw orders table
+
+
+  - name: stripe
+    database: raw 
+    schema: stripe
+    description: status of the payments of all orders if attempted
+    tables: 
+      - name: payments
